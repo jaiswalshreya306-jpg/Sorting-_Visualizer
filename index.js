@@ -431,3 +431,82 @@ window.addEventListener(
         }
     }
 );
+
+const algoNameEl = document.getElementById("algoName");
+const bestTimeEl = document.getElementById("bestTime");
+const avgTimeEl = document.getElementById("avgTime");
+const worstTimeEl = document.getElementById("worstTime");
+const spaceComplexityEl = document.getElementById("spaceComplexity");
+
+const algorithmComplexities = {
+  bubbleSort: {
+    name: "Bubble Sort",
+    best: "O(n)",
+    avg: "O(n²)",
+    worst: "O(n²)",
+    space: "O(1)"
+  },
+  selectionSort: {
+    name: "Selection Sort",
+    best: "O(n²)",
+    avg: "O(n²)",
+    worst: "O(n²)",
+    space: "O(1)"
+  },
+  insertionSort: {
+    name: "Insertion Sort",
+    best: "O(n)",
+    avg: "O(n²)",
+    worst: "O(n²)",
+    space: "O(1)"
+  },
+  mergeSort: {
+    name: "Merge Sort",
+    best: "O(n log n)",
+    avg: "O(n log n)",
+    worst: "O(n log n)",
+    space: "O(n)"
+  },
+  heapSort: {
+    name: "Heap Sort",
+    best: "O(n log n)",
+    avg: "O(n log n)",
+    worst: "O(n log n)",
+    space: "O(1)"
+  },
+  quicksort: {
+    name: "Quick Sort",
+    best: "O(n log n)",
+    avg: "O(n log n)",
+    worst: "O(n²)",
+    space: "O(log n)"
+  }
+};
+
+const updateComplexityDisplay = (algoKey) => {
+  const info = algorithmComplexities[algoKey];
+
+  if (!info) {
+    algoNameEl.textContent = algoKey || "-";
+    bestTimeEl.textContent = "-";
+    avgTimeEl.textContent = "-";
+    worstTimeEl.textContent = "-";
+    spaceComplexityEl.textContent = "-";
+    return;
+  }
+
+  algoNameEl.textContent = info.name;
+  bestTimeEl.textContent = info.best;
+  avgTimeEl.textContent = info.avg;
+  worstTimeEl.textContent = info.worst;
+  spaceComplexityEl.textContent = info.space;
+};
+
+// Dropdown change hone par complexity dikhao
+selectAlgorithm.addEventListener("change", () => {
+  updateComplexityDisplay(selectAlgorithm.value);
+});
+
+// Page load par initial selected algorithm ki complexity show karo
+updateComplexityDisplay(selectAlgorithm.value);
+
